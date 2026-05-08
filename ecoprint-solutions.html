@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoPrint Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-deep: #1a3d1f;
+      --green-mid: #2d6a35;
+      --green-soft: #4a9455;
+      --green-light: #a8d5a2;
+      --green-pale: #e8f5e4;
+      --green-mist: #f2faf0;
+      --white: #ffffff;
+      --cream: #fafdf9;
+      --text-dark: #1a2e1c;
+      --text-mid: #3d5c41;
+      --text-light: #6b8f6e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--green-deep);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(74,148,85,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-leaf-bg {
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 620px;
+      height: 620px;
+      background: var(--green-mid);
+      border-radius: 40% 60% 70% 30% / 30% 40% 60% 70%;
+      opacity: 0.35;
+      animation: morph 12s ease-in-out infinite;
+    }
+
+    @keyframes morph {
+      0%, 100% { border-radius: 40% 60% 70% 30% / 30% 40% 60% 70%; }
+      33%       { border-radius: 70% 30% 50% 50% / 60% 40% 60% 40%; }
+      66%       { border-radius: 30% 70% 30% 70% / 50% 60% 40% 50%; }
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 40px 100px 80px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168,213,162,0.15);
+      border: 1px solid rgba(168,213,162,0.4);
+      color: var(--green-light);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 100px;
+      width: fit-content;
+      margin-bottom: 28px;
+    }
+
+    .badge::before {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6fcf7a;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--green-light);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 380px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--green-soft);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      width: fit-content;
+    }
+
+    .hero-cta:hover { background: #5aab65; transform: translateY(-2px); }
+
+    .hero-cta-arrow {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    /* ── HERO RIGHT ── */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 70px 60px 30px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-img-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 200px 200px 24px 24px;
+      display: block;
+    }
+
+    /* ── CERTIFICADO ── */
+    .cert-badge {
+      position: absolute;
+      bottom: 36px;
+      left: -44px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 18px 22px 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.22);
+      animation: slideIn 1s ease 0.6s both;
+      min-width: 220px;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .cert-icon-wrap {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #2d6a35 0%, #4a9455 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .cert-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cert-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .cert-sub {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .cert-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .cert-dots span {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .cert-dots span:nth-child(1) { background: var(--green-soft); }
+    .cert-dots span:nth-child(2) { background: var(--green-mid); opacity: 0.6; }
+    .cert-dots span:nth-child(3) { background: var(--green-light); opacity: 0.35; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--green-mist);
+      border-bottom: 1px solid rgba(74,148,85,0.12);
+      display: flex;
+      justify-content: center;
+    }
+
+    .stat-item {
+      flex: 1;
+      max-width: 260px;
+      padding: 40px 32px;
+      text-align: center;
+      border-right: 1px solid rgba(74,148,85,0.12);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--green-mid);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--white);
+    }
+
+    .about-photo {
+  height: 600px;
+  overflow: hidden;
+  position: relative;
+  padding: 40px 0 40px 40px;   /* ← añadido */
+  background: var(--white);    /* ← añadido */
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;  /* ← añadido */
+  display: block;
+  border-radius: 20px;             /* ← añadido */
+  transition: transform 0.8s ease;
+}
+
+    .about-photo:hover img { transform: scale(1.04); }
+
+   .about-photo-label {
+  position: absolute;
+  bottom: 52px;   /* ← era 28px */
+  right: 20px;    /* ← era 28px */
+}
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 80px 80px 60px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--green-mid);
+    }
+
+    .section-body {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .values-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .values-list li::before {
+      content: '';
+      flex-shrink: 0;
+      margin-top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-soft);
+    }
+
+    /* ── MISSION ── */
+    .mission {
+      background: var(--green-deep);
+      padding: 120px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      border: 1px solid rgba(168,213,162,0.08);
+    }
+
+    .mission::after {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 450px; height: 450px;
+      border-radius: 50%;
+      border: 1px solid rgba(168,213,162,0.1);
+    }
+
+    .mission-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .mission-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 32px;
+    }
+
+    .mission-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    .mission-pillars {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+    }
+
+    .pillar {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(168,213,162,0.15);
+      border-radius: 20px;
+      padding: 32px 28px;
+      flex: 1;
+      max-width: 210px;
+    }
+
+    .pillar-icon {
+      width: 52px; height: 52px;
+      background: rgba(74,148,85,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 22px;
+    }
+
+    .pillar-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--green-light);
+      margin-bottom: 6px;
+    }
+
+    .pillar-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-deep);
+      border-top: 1px solid rgba(168,213,162,0.1);
+      padding: 52px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--green-light); }
+
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    .footer-links { display: flex; gap: 24px; }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--green-light); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-leaf-bg"></div>
+
+  <div class="hero-left">
+    <div class="badge">100% Sostenible &amp; Ecológico</div>
+    <h1 class="hero-title">
+      Moda que<br>
+      <em>respeta</em> el<br>
+      planeta
+    </h1>
+    <p class="hero-subtitle">
+      Camisas, sudaderas y accesorios fabricados con algodón orgánico certificado. Cada compra planta un árbol.
+    </p>
+    <a href="#nosotros" class="hero-cta">
+      Conoce nuestra historia
+      <span class="hero-cta-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-frame">
+      <img
+        src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80"
+        alt="Ropa ecológica EcoPrint"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS ══════════════ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">+12k</div>
+    <div class="stat-label">Árboles plantados</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Plásticos en envíos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Energía renovable</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">8k+</div>
+    <div class="stat-label">Clientes felices</div>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="about" id="nosotros">
+  <div class="about-photo">
+    <img
+      src="https://floracanaria.com/ecosistemas/images/laurisilva.jpg"
+      alt="Bosque verde naturaleza"
+    />
+    <span class="about-photo-label">Naturaleza primero</span>
+  </div>
+
+  <div class="about-content">
+    <p class="section-label">Nuestra historia</p>
+    <h2 class="section-title">Nacimos para hacer<br><em>la diferencia</em></h2>
+    <p class="section-body">
+      EcoPrint Solutions nació de una convicción simple: la ropa puede ser bonita, cómoda y respetuosa con la Tierra al mismo tiempo. Trabajamos con cooperativas agrícolas certificadas y teñimos con pigmentos naturales libres de tóxicos.
+    </p>
+    <ul class="values-list">
+      <li>Algodón orgánico certificado GOTS y OEKO-TEX</li>
+      <li>Tintes naturales sin metales pesados ni químicos nocivos</li>
+      <li>Embalaje 100% compostable y libre de plástico</li>
+      <li>Cadena de producción transparente y justa</li>
+      <li>Un árbol plantado por cada pedido realizado</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ MISSION ══════════════ -->
+<section class="mission">
+  <div class="mission-inner">
+    <p class="mission-quote">
+      "Vestir bien no debería costarle nada al planeta."
+    </p>
+    <p class="mission-sub">
+      Cada prenda que confeccionamos es una decisión consciente. Sin tóxicos, sin sobreproducción, sin explotación. Solo ropa hecha con cuidado, respeto y amor por la naturaleza.
+    </p>
+    <div class="mission-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🌍</div>
+        <p class="pillar-name">Planeta</p>
+        <p class="pillar-desc">Materiales biodegradables y huella de carbono neutral</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <p class="pillar-name">Personas</p>
+        <p class="pillar-desc">Salarios justos y condiciones dignas en toda la cadena</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">✨</div>
+        <p class="pillar-name">Calidad</p>
+        <p class="pillar-desc">Prendas pensadas para durar años, no temporadas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">Eco<span>Print</span> Solutions</div>
+  <p class="footer-copy">© 2025 EcoPrint Solutions · Moda consciente</p>
+  <nav class="footer-links">
+    <a href="#">Contacto</a>
+    <a href="#">Sostenibilidad</a>
+    <a href="#">Política</a>
+  </nav>
+</footer>
+
+</body>
+</html>
